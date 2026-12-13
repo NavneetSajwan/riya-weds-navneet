@@ -1,411 +1,403 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>शुभ विवाह · रिया संग नवनीत</title>
-<meta name="description" content="रिया रावत एवं नवनीत सजवाण के शुभ विवाह का निमंत्रण · 3 मार्च 2027 · देहरादून">
-<meta property="og:title" content="शुभ विवाह · रिया संग नवनीत">
-<meta property="og:description" content="कॉकटेल 2 मार्च · हल्दी व विवाह 3 मार्च 2027 · देहरादून">
-<meta name="theme-color" content="#7a1418">
+<title>Riya & Navneet · शुभ विवाह · 3 March 2027</title>
+<meta name="description" content="You are invited to the wedding of Riya Rawat & Navneet Sajwan · 2–3 March 2027 · Forest Nest Farm Stay, Dehradun">
+<meta property="og:title" content="Riya & Navneet · शुभ विवाह">
+<meta property="og:description" content="Cocktail 2 March · Haldi & Wedding 3 March 2027 · Forest Nest Farm Stay, Dehradun">
+<meta property="og:image" content="art/hero.jpg">
+<meta name="theme-color" content="#5e0f12">
+<link rel="preload" as="image" href="art/doors.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Tiro+Devanagari+Hindi&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{
-  --geru:#7a1418;      /* aipan red earth */
-  --geru2:#9c2420;
-  --rice:#fbf3e4;      /* rice-paste white */
-  --haldi:#f2b01e;     /* turmeric */
-  --genda:#e8730c;     /* marigold */
-  --brass:#c9973a;
-  --ink:#3b0d0f;
-  --pine:#1f3b2c;
+  --geru:#7a1418; --geru-dk:#5e0f12; --rice:#fbf3e4; --paper:#f7ecd6;
+  --haldi:#f2b01e; --genda:#e8730c; --brass:#c9973a; --ink:#3b0d0f; --pine:#18301f;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  font-family:"Tiro Devanagari Hindi",serif;
-  color:var(--ink);
-  background:var(--rice);
-  line-height:1.7;
-  overflow-x:hidden;
-}
-body.locked{overflow:hidden}
-.yatra{font-family:"Yatra One","Tiro Devanagari Hindi",serif;font-weight:400}
+body{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:19px;color:var(--ink);background:var(--paper);line-height:1.55;overflow-x:hidden}
+body.locked{overflow:hidden;height:100svh}
+.hi{font-family:"Tiro Devanagari Hindi",serif}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+img{max-width:100%;display:block}
 
-/* ---------- Aipan bands ---------- */
-.aipan-band{height:46px;background-color:var(--geru);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cg fill='none' stroke='%23fbf3e4' stroke-width='1.6'%3E%3Cpath d='M0 6h46M0 40h46'/%3E%3Cpath d='M23 11l10 12-10 12-10-12z'/%3E%3Ccircle cx='23' cy='23' r='3'/%3E%3C/g%3E%3Cg fill='%23fbf3e4'%3E%3Ccircle cx='3' cy='23' r='1.6'/%3E%3Ccircle cx='43' cy='23' r='1.6'/%3E%3Ccircle cx='8' cy='15' r='1.2'/%3E%3Ccircle cx='8' cy='31' r='1.2'/%3E%3Ccircle cx='38' cy='15' r='1.2'/%3E%3Ccircle cx='38' cy='31' r='1.2'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-x;background-position:center}
-.dots{height:12px;background:radial-gradient(circle,var(--haldi) 2.2px,transparent 2.6px) 0 0/14px 12px repeat-x}
+.paper{background-color:var(--paper);background-image:
+  radial-gradient(circle at 20% 10%,rgba(201,151,58,.10),transparent 40%),
+  radial-gradient(circle at 80% 80%,rgba(122,20,24,.06),transparent 45%)}
 
-/* ---------- Splash ---------- */
-#splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
-  background:var(--geru);transition:opacity .9s ease .6s, visibility 0s 1.5s}
-#splash.open{opacity:0;visibility:hidden}
-#splash .door{position:absolute;top:0;bottom:0;width:50%;background:var(--geru);transition:transform 1.3s cubic-bezier(.7,0,.3,1)}
-#splash .door.l{left:0;border-right:2px solid var(--haldi)}
-#splash .door.r{right:0;border-left:2px solid var(--haldi)}
-#splash.open .door.l{transform:translateX(-100%)}
-#splash.open .door.r{transform:translateX(100%)}
-#splash .door::before{content:"";position:absolute;inset:18px;border:2px dashed rgba(251,243,228,.55);border-radius:6px}
-.splash-inner{position:relative;z-index:2;text-align:center;color:var(--rice);padding:28px 30px;transition:opacity .5s;background:var(--geru);border-radius:24px;border:1.5px solid var(--haldi)}
-#splash.open .splash-inner{opacity:0}
-.splash-inner .chowki{width:min(62vw,240px);margin:0 auto 18px;display:block;animation:spin 60s linear infinite}
-.splash-inner h1{font-size:clamp(28px,8vw,40px);color:var(--haldi)}
-.splash-inner p{opacity:.9;margin:6px 0 22px}
-.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;cursor:pointer;border:0;text-decoration:none;
-  padding:11px 22px;border-radius:999px;background:var(--haldi);color:var(--ink);font-size:17px;
-  box-shadow:0 3px 0 #a86f0a;transition:transform .15s}
+/* Aipan border band */
+.aipan{height:44px;background-color:var(--geru);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23fbf3e4' stroke-width='1.5'%3E%3Cpath d='M0 5h44M0 39h44'/%3E%3Cpath d='M22 10l10 12-10 12-10-12z'/%3E%3Ccircle cx='22' cy='22' r='3'/%3E%3C/g%3E%3Cg fill='%23fbf3e4'%3E%3Ccircle cx='2' cy='22' r='1.6'/%3E%3Ccircle cx='42' cy='22' r='1.6'/%3E%3Ccircle cx='7' cy='14' r='1.1'/%3E%3Ccircle cx='7' cy='30' r='1.1'/%3E%3Ccircle cx='37' cy='14' r='1.1'/%3E%3Ccircle cx='37' cy='30' r='1.1'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-x;background-position:center}
+
+/* ============ Splash: carved Garhwali doors ============ */
+#splash{position:fixed;inset:0;z-index:60;perspective:1600px;background:#2a0a0b;transition:visibility 0s 2.2s}
+#splash.open{visibility:hidden;pointer-events:none}
+.door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 1.9s cubic-bezier(.65,0,.25,1),filter 1.9s}
+.door::before{content:"";position:absolute;top:0;bottom:0;width:100vw;background:url(art/doors.jpg) center/cover no-repeat}
+.door.l{left:0;transform-origin:left center}.door.l::before{left:0}
+.door.r{right:0;transform-origin:right center}.door.r::before{right:0}
+.door.l{box-shadow:inset -8px 0 18px rgba(0,0,0,.35)}.door.r{box-shadow:inset 8px 0 18px rgba(0,0,0,.35)}
+#splash.open .door.l{transform:rotateY(-105deg);filter:brightness(.6)}
+#splash.open .door.r{transform:rotateY(105deg);filter:brightness(.6)}
+.knock{position:absolute;left:50%;bottom:8vh;transform:translateX(-50%);z-index:3;text-align:center;transition:opacity .5s;width:max-content;max-width:92vw}
+#splash.open .knock{opacity:0}
+.knock .tag{background:rgba(94,15,18,.9);backdrop-filter:blur(3px);border:1.5px solid var(--haldi);border-radius:16px;padding:14px 24px 18px;color:var(--rice)}
+.knock .names{font-size:44px;line-height:1.1;color:var(--haldi)}
+.knock .hi{font-size:16px;opacity:.9}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 17px "Cormorant Garamond",serif;cursor:pointer;border:0;text-decoration:none;
+  padding:10px 22px;border-radius:999px;background:var(--haldi);color:var(--ink);box-shadow:0 3px 0 #a86f0a;transition:transform .15s}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #a86f0a}
-.btn.ghost{background:transparent;color:var(--geru);border:1.5px solid var(--geru);box-shadow:none;font-size:15px;padding:7px 14px}
+.btn.open{margin-top:10px;font-size:19px;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 3px 0 #a86f0a,0 0 0 8px rgba(242,176,30,.25)}}
+.btn.line{background:transparent;color:var(--geru);border:1.5px solid var(--geru);box-shadow:none;font-size:15px;padding:6px 14px}
 .btn.wa{background:#1f8f4e;color:#fff;box-shadow:0 3px 0 #13633a}
-@keyframes spin{to{transform:rotate(360deg)}}
 
-/* ---------- Petals ---------- */
-#petals{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
-.petal{position:absolute;top:-30px;width:14px;height:10px;border-radius:60% 0 60% 0;opacity:.9;animation:fall linear forwards}
+/* petals */
+#petals{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.petal{position:absolute;top:-30px;width:14px;height:10px;border-radius:60% 0 60% 0;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
 
-/* ---------- Hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:60px 20px 200px;overflow:hidden;
-  background:linear-gradient(180deg,#fde9c4 0%,#fbd9a0 45%,#f6c27a 70%,#e9a15c 100%)}
-.hero .sun{position:absolute;top:14%;left:50%;width:220px;height:220px;margin-left:-110px;border-radius:50%;
-  background:radial-gradient(circle,#fff6d8 0,#ffd36b 55%,rgba(255,200,90,0) 72%);opacity:.8}
-.hero .mtn{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto}
-.hero .shloka{color:var(--geru);font-size:18px;letter-spacing:.5px;position:relative}
-.hero .small{font-size:14px;color:#6b2b1b;max-width:440px;position:relative;font-style:italic}
-.hero .title{position:relative;margin:18px 0 4px;color:var(--geru);font-size:clamp(20px,5vw,24px)}
-.hero .names{position:relative;font-size:clamp(46px,14vw,86px);line-height:1.15;color:var(--geru2);
-  text-shadow:0 2px 0 rgba(255,255,255,.5)}
-.hero .names .and{display:block;font-size:.38em;color:var(--genda);margin:4px 0}
-.hero .date{position:relative;margin-top:16px;font-size:20px;color:var(--ink);
-  border-top:1.5px solid var(--geru);border-bottom:1.5px solid var(--geru);padding:4px 18px}
-.hero .place{position:relative;color:#6b2b1b}
-.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;color:var(--rice);font-size:14px;animation:bob 2s infinite}
+/* ============ Hero ============ */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;text-align:center;color:var(--geru-dk)}
+.hero .bg{position:absolute;inset:0;background:url(art/hero.jpg) center bottom/cover no-repeat;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translateY(-1%)}}
+.hero .txt{position:relative;z-index:2;padding:clamp(40px,7vh,80px) 20px 0}
+.hero .ganesh{font-size:17px}
+.hero .eyebrow{margin-top:14px;letter-spacing:5px;text-transform:uppercase;font-size:13px;font-weight:700}
+.hero h1{font-weight:400;font-size:clamp(60px,17vw,112px);line-height:1.05;margin:4px 0 0;color:var(--geru);text-shadow:0 2px 14px rgba(255,240,220,.8)}
+.hero .hin{font-size:22px;margin-top:2px}
+.hero .date{display:inline-block;margin-top:14px;font-size:22px;font-weight:700;letter-spacing:4px;padding:4px 18px;border-top:1.5px solid var(--geru);border-bottom:1.5px solid var(--geru)}
+.hero .place{margin-top:6px;font-size:18px;font-style:italic}
+.cue{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2;color:var(--rice);font-size:14px;letter-spacing:3px;text-shadow:0 1px 6px #000;animation:bob 2s infinite}
 @keyframes bob{50%{transform:translate(-50%,6px)}}
 
-/* ---------- Sections ---------- */
-section{padding:56px 20px;max-width:760px;margin:0 auto}
-.sec-title{text-align:center;color:var(--geru);font-size:clamp(28px,7vw,36px);margin-bottom:6px}
-.sec-sub{text-align:center;color:#7d4a2a;margin-bottom:28px}
-.flourish{display:block;margin:0 auto 26px;width:150px}
+/* ============ Sections ============ */
+section{padding:64px 20px;position:relative}
+.head{text-align:center;margin-bottom:28px}
+.head .hi{color:var(--genda);font-size:20px}
+.head h2{font-size:clamp(34px,9vw,46px);font-weight:600;color:var(--geru);line-height:1.1}
 
-.invite{position:relative;background:#fff9ef;border:2px solid var(--geru);border-radius:14px;padding:34px 24px;text-align:center;
-  box-shadow:0 10px 30px rgba(122,20,24,.12)}
-.invite::before{content:"";position:absolute;inset:7px;border:1px dashed var(--brass);border-radius:9px;pointer-events:none}
-.invite p{font-size:18px;margin:6px 0}
-.invite .hl{font-size:clamp(26px,7vw,34px);color:var(--geru2);margin:10px 0 2px}
-.invite .muted{color:#7d4a2a;font-size:16px}
-.invite .sang{color:var(--genda);font-size:22px}
+/* invitation card */
+.card{position:relative;max-width:620px;margin:0 auto;background:#fffaf0;padding:40px 26px;text-align:center;
+  box-shadow:0 18px 40px rgba(94,15,18,.15);border:12px solid transparent;
+  border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Crect width='36' height='36' fill='%237a1418'/%3E%3Cg fill='%23fbf3e4'%3E%3Ccircle cx='6' cy='6' r='2'/%3E%3Ccircle cx='18' cy='6' r='2'/%3E%3Ccircle cx='30' cy='6' r='2'/%3E%3Ccircle cx='6' cy='18' r='2'/%3E%3Ccircle cx='30' cy='18' r='2'/%3E%3Ccircle cx='6' cy='30' r='2'/%3E%3Ccircle cx='18' cy='30' r='2'/%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/svg%3E") 12 round}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid var(--brass);pointer-events:none}
+.card .hi.top{color:var(--geru);font-size:22px}
+.card .lead{font-size:20px;margin:12px 0 4px}
+.card .parents{font-weight:700;font-size:21px}
+.card .nm{font-size:clamp(50px,14vw,68px);color:var(--geru);line-height:1.1;margin-top:8px}
+.card .amp{font-size:32px;color:var(--genda);line-height:1}
+.card .sub{font-style:italic;font-size:18px;color:#6a3a2a}
+.card .close{margin-top:18px;font-size:19px}
+.card .close .hi{display:block;color:var(--geru);font-size:19px;margin-top:6px}
 
-.couple{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:560px){.couple{grid-template-columns:1fr}}
-.ccard{background:var(--geru);color:var(--rice);border-radius:14px;padding:26px 18px 22px;text-align:center;position:relative;overflow:hidden}
-.ccard::after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(251,243,228,.5);border-radius:9px;pointer-events:none}
-.ccard .role{color:var(--haldi);font-size:15px;letter-spacing:1px}
-.ccard .nm{font-size:34px;margin:2px 0 8px;line-height:1.3}
-.ccard .par{font-size:15px;opacity:.95}
-.ccard svg{width:64px;height:64px;margin-bottom:6px}
-.pichhoda{background:var(--haldi);color:var(--ink)}
-.pichhoda::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#c4231d 2.4px,transparent 3px) 0 0/18px 18px;opacity:.35}
-.pichhoda::after{border-color:rgba(122,20,24,.5)}
-.pichhoda .role{color:var(--geru)}
-.pichhoda > *{position:relative}
+/* couple illustration + cards */
+.couple-art{position:relative;max-width:500px;margin:0 auto;border-radius:250px 250px 10px 10px;overflow:hidden;border:6px solid var(--geru);box-shadow:0 20px 40px rgba(0,0,0,.2)}
+.couple-art::after{content:"";position:absolute;inset:8px;border:2px solid var(--haldi);border-radius:240px 240px 6px 6px;pointer-events:none}
+.couple-art img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px;margin:-70px auto 0;position:relative;z-index:2}
+.who{background:var(--geru);color:var(--rice);text-align:center;padding:20px 12px 18px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.2);position:relative}
+.who::after{content:"";position:absolute;inset:6px;border:1px dashed rgba(251,243,228,.5);border-radius:8px;pointer-events:none}
+.who.bride{background-color:var(--haldi);color:var(--ink);background-image:radial-gradient(circle,rgba(196,35,29,.4) 2px,transparent 2.6px);background-size:16px 16px}
+.who.bride::after{border-color:rgba(94,15,18,.5)}
+.who .role{font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+.who .role .hi{letter-spacing:0;text-transform:none;font-size:15px}
+.who .n{font-size:clamp(34px,9vw,44px);line-height:1.15;margin:4px 0}
+.who.bride .n{color:var(--geru)}
+.who.groom .n{color:var(--haldi)}
+.who .p{font-size:16px;line-height:1.35;font-weight:600}
 
 /* photos */
-.photos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:560px){.photos{grid-template-columns:1fr;max-width:360px;margin:0 auto}}
-.frame{position:relative;padding:12px;background:var(--geru);border-radius:200px 200px 14px 14px;
-  box-shadow:0 10px 26px rgba(122,20,24,.22)}
-.frame::before{content:"";position:absolute;inset:5px;border:1.5px dashed rgba(251,243,228,.7);border-radius:194px 194px 10px 10px;pointer-events:none}
-.frame::after{content:"";position:absolute;left:50%;top:-10px;width:22px;height:22px;margin-left:-11px;background:var(--haldi);
-  transform:rotate(45deg);border:3px solid var(--geru)}
-.frame img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:188px 188px 8px 8px;border:3px solid var(--haldi)}
-.frame.p2{background:var(--haldi)}
-.frame.p2::before{border-color:rgba(122,20,24,.55)}
-.frame.p2 img{border-color:var(--geru)}
-.frame.p2::after{background:var(--geru);border-color:var(--haldi)}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:640px;margin:0 auto}
+.frame{position:relative;padding:10px;background:var(--geru);border-radius:200px 200px 12px 12px;box-shadow:0 10px 26px rgba(94,15,18,.25)}
+.frame img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:190px 190px 6px 6px;border:3px solid var(--haldi)}
+.frame.b{background:var(--haldi)} .frame.b img{border-color:var(--geru)}
+.frame::after{content:"";position:absolute;left:50%;top:-9px;width:20px;height:20px;margin-left:-10px;background:var(--haldi);transform:rotate(45deg);border:3px solid var(--geru)}
+.frame.b::after{background:var(--geru);border-color:var(--haldi)}
 
-/* rsvp */
-.rsvp{text-align:center;background:#fff6dc;border:2px dashed var(--haldi);border-radius:14px;padding:26px 18px}
-.rsvp .nm{font-size:22px;color:var(--geru)}
-.rsvp .ph{font-size:24px;letter-spacing:1px;margin:2px 0 14px}
-.rsvp .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* baraat panorama */
+.baraat{padding:0;background:#1e0808;overflow:hidden}
+.baraat .strip{height:min(64vw,440px);background:url(art/barat.jpg) 0 center/auto 100% repeat-x;animation:pan 80s linear infinite}
+@keyframes pan{to{background-position:calc(-1 * min(64vw,440px) * 2.333) center}}
+.baraat .cap{position:absolute;left:0;right:0;bottom:0;padding:50px 16px 14px;text-align:center;color:var(--rice);background:linear-gradient(transparent,rgba(30,8,8,.85))}
+.baraat .cap .hi{color:var(--haldi);font-size:21px}
+.baraat .cap p{font-style:italic;font-size:18px}
 
 /* countdown */
-.cd-wrap{background:var(--pine);color:var(--rice);border-radius:16px;padding:30px 16px;text-align:center;
-  background-image:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.25)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Cpath d='M10 40l8-14h-4l6-10h-3l5-9 5 9h-3l6 10h-4l8 14z' fill='%23264a37'/%3E%3C/svg%3E")}
-.cd-wrap h3{color:var(--haldi);font-size:24px;margin-bottom:14px}
+.count{color:var(--rice);text-align:center;background:linear-gradient(rgba(20,10,30,.6),rgba(20,10,30,.8)),url(art/vivah.jpg) center/cover}
+.count .hi{color:var(--haldi);font-size:20px}
+.count h2{font-size:clamp(30px,8vw,40px);font-weight:600;margin-bottom:22px}
 .cd{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.cd div{min-width:72px;background:rgba(251,243,228,.08);border:1px solid rgba(242,176,30,.5);border-radius:10px;padding:10px 6px}
-.cd b{display:block;font-size:34px;line-height:1.1;color:var(--rice);font-weight:400}
-.cd span{font-size:14px;color:var(--haldi)}
-.cd-done{font-size:22px;color:var(--haldi)}
+.cd div{min-width:76px;background:rgba(251,243,228,.08);border:1px solid rgba(242,176,30,.6);border-radius:12px;padding:10px 6px;backdrop-filter:blur(2px)}
+.cd b{display:block;font-size:40px;font-weight:600;line-height:1.05}
+.cd span{font-size:13px;color:var(--haldi);letter-spacing:1px;font-weight:700}
+.cd small{display:block;font-family:"Tiro Devanagari Hindi",serif;font-size:12px;opacity:.8}
 
 /* events */
-.events{display:grid;gap:18px}
-.ev{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:start;background:#fff9ef;border-radius:14px;
-  padding:20px;border-left:6px solid var(--geru);box-shadow:0 6px 20px rgba(122,20,24,.08)}
-.ev.haldi{border-left-color:var(--haldi);background:#fff6dc}
-.ev.cocktail{border-left-color:var(--pine)}
-.ev .ic{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--geru)}
-.ev.haldi .ic{background:var(--haldi)}
-.ev.cocktail .ic{background:var(--pine)}
-.ev .ic svg{width:52px;height:52px}
-.ev h4{font-size:26px;color:var(--geru);line-height:1.3}
-.ev .when{font-size:17px}
-.ev .where{color:#7d4a2a;font-size:16px;margin-bottom:10px}
+.events{display:grid;gap:26px;max-width:640px;margin:0 auto}
+.ev{background:#fffaf0;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(94,15,18,.14)}
+.ev .pic{position:relative;aspect-ratio:3/2;overflow:hidden}
+.ev .pic img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.ev:hover .pic img{transform:scale(1.06)}
+.ev .badge{position:absolute;top:14px;left:14px;background:var(--geru);color:var(--rice);border-radius:10px;padding:6px 12px;text-align:center;line-height:1.05;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.ev .badge b{display:block;font-size:30px}
+.ev .badge span{font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.ev .body{padding:20px 22px 22px;border-top:5px solid var(--geru)}
+.ev.haldi .body{border-top-color:var(--haldi)}
+.ev.cocktail .body{border-top-color:var(--pine)}
+.ev .hi{color:var(--genda);font-size:18px}
+.ev h3{font-size:34px;font-weight:600;color:var(--geru);line-height:1.1}
+.ev .when{font-size:19px;font-weight:700;margin-top:6px}
+.ev .where{font-style:italic;color:#6a3a2a;margin-bottom:12px}
 .ev .acts{display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:420px){.ev{grid-template-columns:1fr;text-align:center}.ev .ic{margin:0 auto}.ev .acts{justify-content:center}}
 
+/* contact & share */
+.contact{text-align:center;max-width:520px;margin:0 auto;background:#fff6dc;border:2px dashed var(--haldi);border-radius:16px;padding:28px 18px}
+.contact .n{font-size:26px;font-weight:700;color:var(--geru)}
+.contact .ph{font-size:26px;letter-spacing:2px;margin:2px 0 16px;font-weight:600}
+.contact .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .share{text-align:center}
-footer{background:var(--geru);color:var(--rice);text-align:center;padding:40px 20px 50px}
-footer .yatra{color:var(--haldi);font-size:28px}
-footer p{opacity:.92}
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+footer{background:var(--geru-dk);color:var(--rice);text-align:center;padding:44px 20px 56px}
+footer .hi{color:var(--haldi);font-size:24px}
+footer .script{font-size:48px;color:var(--haldi);line-height:1.2}
+footer p{opacity:.9}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
 .reveal.in{opacity:1;transform:none}
+@media(max-width:480px){.duo{margin-top:-50px;gap:10px}.who .p{font-size:15px}.photos{gap:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body class="locked">
 
-<!-- ================= Splash ================= -->
+<!-- ============ Splash ============ -->
 <div id="splash">
   <div class="door l"></div><div class="door r"></div>
-  <div class="splash-inner">
-    <svg class="chowki" viewBox="0 0 200 200" aria-hidden="true">
-      <g fill="none" stroke="#fbf3e4" stroke-width="2">
-        <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="84" stroke-dasharray="2 6" stroke-linecap="round"/>
-        <rect x="52" y="52" width="96" height="96" transform="rotate(45 100 100)"/>
-        <rect x="52" y="52" width="96" height="96"/>
-        <circle cx="100" cy="100" r="30"/>
-      </g>
-      <g fill="#fbf3e4">
-        <g id="lf"><path d="M100 8c8 10 8 22 0 32-8-10-8-22 0-32z"/></g>
-        <use href="#lf" transform="rotate(45 100 100)"/><use href="#lf" transform="rotate(90 100 100)"/><use href="#lf" transform="rotate(135 100 100)"/>
-        <use href="#lf" transform="rotate(180 100 100)"/><use href="#lf" transform="rotate(225 100 100)"/><use href="#lf" transform="rotate(270 100 100)"/><use href="#lf" transform="rotate(315 100 100)"/>
-        <circle cx="100" cy="100" r="6"/>
-      </g>
-      <g fill="#f2b01e">
-        <path d="M100 76l6 16 16 8-16 8-6 16-6-16-16-8 16-8z"/>
-      </g>
-    </svg>
-    <h1 class="yatra">शुभ विवाह</h1>
-    <p>रिया संग नवनीत</p>
-    <button class="btn" id="openBtn">निमंत्रण खोलें ✿</button>
+  <div class="knock">
+    <div class="tag">
+      <div class="hi">॥ शुभ विवाह ॥</div>
+      <div class="names script">Riya & Navneet</div>
+      <button class="btn open" id="openBtn">Open the invitation · खोलें</button>
+    </div>
   </div>
 </div>
 <div id="petals" aria-hidden="true"></div>
 
-<!-- ================= Hero ================= -->
+<!-- ============ Hero ============ -->
 <header class="hero">
-  <div class="sun"></div>
-  <p class="shloka yatra">॥ श्री गणेशाय नमः ॥</p>
-  <p class="small">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
-  <p class="title yatra">शुभ विवाह</p>
-  <h1 class="names yatra">रिया<span class="and">संग</span>नवनीत</h1>
-  <p class="date">बुधवार · ३ मार्च २०२७</p>
-  <p class="place">फ़ॉरेस्ट नेस्ट फ़ार्म स्टे · देहरादून</p>
-
-  <svg class="mtn" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 210 L120 120 L190 170 L300 60 L380 140 L470 90 L560 160 L660 40 L760 150 L850 100 L950 170 L1060 80 L1200 180 V360 H0Z" fill="#c98a6a" opacity=".55"/>
-    <path d="M300 60 L330 88 L312 84 L300 96 L288 82 L276 86Z M660 40 L692 70 L672 66 L660 80 L648 66 L628 70Z M1060 80 L1088 106 L1072 102 L1060 114 L1048 100 L1034 104Z" fill="#fff8ec"/>
-    <path d="M0 260 L150 180 L260 240 L380 170 L520 250 L640 190 L780 260 L900 200 L1040 255 L1200 210 V360 H0Z" fill="#7c4a3a" opacity=".75"/>
-    <g fill="#1f3b2c">
-      <path d="M0 300 Q300 250 600 290 T1200 280 V360 H0Z"/>
-      <g id="dv"><path d="M60 300 l14-30h-7l10-22h-5l8-20 8 20h-5l10 22h-7l14 30z"/></g>
-      <use href="#dv" x="90" y="-6"/><use href="#dv" x="170" y="4"/><use href="#dv" x="900" y="-14"/><use href="#dv" x="980" y="-4"/><use href="#dv" x="1060" y="-10"/>
-      <use href="#dv" x="380" y="0" transform="scale(.8) translate(120 70)"/><use href="#dv" x="640" y="0" transform="scale(.8) translate(120 70)"/>
-    </g>
-    <rect y="330" width="1200" height="30" fill="#7a1418"/>
-  </svg>
-  <span class="scroll-hint">▾ नीचे देखें</span>
+  <div class="bg"></div>
+  <div class="txt">
+    <div class="ganesh hi">॥ श्री गणेशाय नमः ॥</div>
+    <div class="eyebrow">Together with their families</div>
+    <h1 class="script">Riya & Navneet</h1>
+    <div class="hin hi">रिया संग नवनीत</div>
+    <div class="date">03 · 03 · 2027</div>
+    <div class="place">Forest Nest Farm Stay, Dehradun</div>
+  </div>
+  <div class="cue">▾ SCROLL</div>
 </header>
-<div class="aipan-band"></div>
+<div class="aipan"></div>
 
-<!-- ================= Invitation ================= -->
-<section class="reveal">
-  <div class="invite">
-    <p class="muted">सादर आमंत्रण</p>
-    <p>श्रीमती सुनीता रावत एवं श्री देवेन्द्र सिंह रावत</p>
-    <p class="muted">आपको सपरिवार सादर आमंत्रित करते हैं अपनी सुपुत्री</p>
-    <p class="hl yatra">आयुष्मती रिया</p>
-    <p class="sang yatra">संग</p>
-    <p class="hl yatra">चिरंजीव नवनीत</p>
-    <p class="muted">सुपुत्र श्रीमती मंजू सजवाण एवं श्री प्रदीप सजवाण</p>
-    <p class="muted" style="margin-top:14px">के शुभ विवाह के पावन अवसर पर।<br>आपकी गरिमामयी उपस्थिति एवं आशीर्वाद हमारे लिए सौभाग्य होगा।</p>
+<!-- ============ Invitation ============ -->
+<section class="paper">
+  <div class="card reveal">
+    <div class="hi top">सादर आमंत्रण</div>
+    <p class="lead">With the blessings of Lord Ganesha and our elders,</p>
+    <p class="parents">Mrs. Sunita Rawat &amp; Mr. Devender Singh Rawat</p>
+    <p class="sub">request the pleasure of your company at the wedding of their daughter</p>
+    <p class="nm script">Riya</p>
+    <p class="amp script">with</p>
+    <p class="nm script">Navneet</p>
+    <p class="sub">son of Mrs. Manju Sajwan &amp; Mr. Pradeep Sajwan</p>
+    <p class="close">Your presence and blessings will make our celebration complete.
+      <span class="hi">आपकी गरिमामयी उपस्थिति प्रार्थनीय है।</span></p>
   </div>
 </section>
 
-<!-- ================= Couple ================= -->
-<section class="reveal">
-  <h2 class="sec-title yatra">वर-वधू</h2>
-  <svg class="flourish" viewBox="0 0 150 20" aria-hidden="true"><g fill="#7a1418"><circle cx="75" cy="10" r="5"/><circle cx="60" cy="10" r="2.5"/><circle cx="90" cy="10" r="2.5"/><circle cx="48" cy="10" r="1.6"/><circle cx="102" cy="10" r="1.6"/></g><path d="M5 10h35M110 10h35" stroke="#7a1418" stroke-width="1.5"/></svg>
-  <div class="couple">
-    <div class="ccard pichhoda">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#7a1418"/><path d="M32 14c6 7 6 13 0 18-6-5-6-11 0-18zM14 32c7-6 13-6 18 0-5 6-11 6-18 0zM50 32c-7 6-13 6-18 0 5-6 11-6 18 0zM32 50c-6-7-6-13 0-18 6 5 6 11 0 18z" fill="#f2b01e"/><circle cx="32" cy="32" r="4" fill="#fbf3e4"/></svg>
-      <p class="role">वधू</p>
-      <p class="nm yatra">रिया रावत</p>
-      <p class="par">सुपुत्री<br>श्रीमती सुनीता रावत एवं<br>श्री देवेन्द्र सिंह रावत</p>
+<!-- ============ Couple ============ -->
+<section class="paper" style="padding-top:20px">
+  <div class="head reveal">
+    <div class="hi">वर-वधू</div>
+    <h2>The Couple</h2>
+  </div>
+  <div class="couple-art reveal"><img src="art/couple.jpg" alt="Illustrated bride and groom in Garhwali attire walking towards the Himalaya" loading="lazy"></div>
+  <div class="duo reveal">
+    <div class="who bride">
+      <div class="role">The Bride · <span class="hi">वधू</span></div>
+      <div class="n script">Riya Rawat</div>
+      <div class="p">daughter of<br>Mrs. Sunita &amp; Mr. Devender Singh Rawat</div>
     </div>
-    <div class="ccard">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f2b01e"/><path d="M18 40h28l-3-14-5 6-6-12-6 12-5-6z" fill="#7a1418"/><circle cx="32" cy="18" r="3" fill="#7a1418"/><rect x="18" y="42" width="28" height="4" rx="2" fill="#7a1418"/></svg>
-      <p class="role">वर</p>
-      <p class="nm yatra">नवनीत सजवाण</p>
-      <p class="par">सुपुत्र<br>श्रीमती मंजू सजवाण एवं<br>श्री प्रदीप सजवाण</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= Photos ================= -->
-<section class="reveal">
-  <h2 class="sec-title yatra">हमारी जोड़ी</h2>
-  <svg class="flourish" viewBox="0 0 150 20" aria-hidden="true"><g fill="#7a1418"><circle cx="75" cy="10" r="5"/><circle cx="60" cy="10" r="2.5"/><circle cx="90" cy="10" r="2.5"/><circle cx="48" cy="10" r="1.6"/><circle cx="102" cy="10" r="1.6"/></g><path d="M5 10h35M110 10h35" stroke="#7a1418" stroke-width="1.5"/></svg>
-  <div class="photos">
-    <div class="frame"><img src="photos/couple1.jpg" alt="रिया और नवनीत" loading="lazy" style="object-position:50% 70%"></div>
-    <div class="frame p2"><img src="photos/couple2.jpg" alt="रिया और नवनीत" loading="lazy" style="object-position:55% 65%"></div>
-  </div>
-</section>
-
-<!-- ================= Countdown ================= -->
-<section class="reveal">
-  <div class="cd-wrap">
-    <h3 class="yatra">शुभ घड़ी में शेष</h3>
-    <div class="cd" id="cd">
-      <div><b id="d">–</b><span>दिन</span></div>
-      <div><b id="h">–</b><span>घंटे</span></div>
-      <div><b id="m">–</b><span>मिनट</span></div>
-      <div><b id="s">–</b><span>सेकंड</span></div>
+    <div class="who groom">
+      <div class="role">The Groom · <span class="hi">वर</span></div>
+      <div class="n script">Navneet Sajwan</div>
+      <div class="p">son of<br>Mrs. Manju &amp; Mr. Pradeep Sajwan</div>
     </div>
   </div>
 </section>
 
-<!-- ================= Events ================= -->
-<section class="reveal">
-  <h2 class="sec-title yatra">मांगलिक कार्यक्रम</h2>
-  <p class="sec-sub">फ़ॉरेस्ट नेस्ट फ़ार्म स्टे, देहरादून</p>
+<!-- ============ Photos ============ -->
+<section class="paper" style="padding-top:20px">
+  <div class="head reveal">
+    <div class="hi">हमारी जोड़ी</div>
+    <h2>Two Hearts, One Journey</h2>
+  </div>
+  <div class="photos reveal">
+    <div class="frame"><img src="photos/couple1.jpg" alt="Riya and Navneet" loading="lazy" style="object-position:50% 70%"></div>
+    <div class="frame b"><img src="photos/couple2.jpg" alt="Riya and Navneet" loading="lazy" style="object-position:55% 65%"></div>
+  </div>
+</section>
+
+<!-- ============ Baraat panorama ============ -->
+<section class="baraat">
+  <div class="strip" role="img" aria-label="Illustrated Garhwali baraat with dhol, damau and doli"></div>
+  <div class="cap">
+    <div class="hi">ढोल-दमाऊ बजेंगे, बारात सजेगी</div>
+    <p>The dhol-damau will play, and the baraat will set out</p>
+  </div>
+</section>
+
+<!-- ============ Countdown ============ -->
+<section class="count">
+  <div class="hi">शुभ घड़ी</div>
+  <h2>Counting down to the big day</h2>
+  <div class="cd" id="cd">
+    <div><b id="d">–</b><span>DAYS</span><small>दिन</small></div>
+    <div><b id="h">–</b><span>HOURS</span><small>घंटे</small></div>
+    <div><b id="m">–</b><span>MINUTES</span><small>मिनट</small></div>
+    <div><b id="s">–</b><span>SECONDS</span><small>सेकंड</small></div>
+  </div>
+</section>
+
+<!-- ============ Events ============ -->
+<section class="paper">
+  <div class="head reveal">
+    <div class="hi">मांगलिक कार्यक्रम</div>
+    <h2>The Celebrations</h2>
+    <p style="font-style:italic">All events at Forest Nest Farm Stay, Dehradun</p>
+  </div>
   <div class="events" id="events"></div>
 </section>
 
-<!-- ================= RSVP ================= -->
-<section class="reveal">
-  <h2 class="sec-title yatra">संपर्क सूत्र</h2>
-  <div class="rsvp">
-    <p class="nm yatra">श्री देवेन्द्र सिंह रावत</p>
-    <p class="ph">९५८२० ५८६००</p>
+<!-- ============ Contact ============ -->
+<section class="paper" style="padding-top:10px">
+  <div class="head reveal">
+    <div class="hi">संपर्क सूत्र</div>
+    <h2>For Any Queries</h2>
+  </div>
+  <div class="contact reveal">
+    <div class="n">Mr. Devender Singh Rawat</div>
+    <div class="ph">+91 95820 58600</div>
     <div class="acts">
-      <a class="btn" href="tel:+919582058600">📞 कॉल करें</a>
-      <a class="btn wa" href="https://wa.me/919582058600?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%F0%9F%99%8F" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="tel:+919582058600">📞 Call</a>
+      <a class="btn wa" href="https://wa.me/919582058600?text=Namaste%20%F0%9F%99%8F" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
 </section>
 
-<!-- ================= Share ================= -->
-<section class="reveal share">
-  <h2 class="sec-title yatra">न्योता आगे भेजें</h2>
-  <p class="sec-sub">परिवार व मित्रों के साथ यह निमंत्रण साझा करें</p>
+<!-- ============ Share ============ -->
+<section class="paper share" style="padding-top:10px">
+  <div class="head reveal">
+    <div class="hi">न्योता आगे भेजें</div>
+    <h2>Share the Invitation</h2>
+  </div>
   <a class="btn wa" id="waBtn" target="_blank" rel="noopener">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-    WhatsApp पर भेजें
+    Send on WhatsApp
   </a>
 </section>
 
-<div class="aipan-band"></div>
+<div class="aipan"></div>
 <footer>
-  <p class="yatra">दर्शनाभिलाषी</p>
-  <p>समस्त रावत परिवार</p>
-  <div class="dots" style="max-width:220px;margin:18px auto"></div>
-  <p style="font-size:15px">आपकी उपस्थिति ही हमारा उपहार है</p>
+  <div class="hi">दर्शनाभिलाषी</div>
+  <div class="script">The Rawat Family</div>
+  <p>Looking forward to celebrating with you</p>
 </footer>
 
 <script>
-const DEVA = "०१२३४५६७८९";
-const dv = n => String(n).replace(/\d/g, d => DEVA[d]);
-
-const VENUE_MAP = "https://share.google/oefbPchd8oPzTWu4S";
+const VENUE = "Forest Nest Farm Stay, Dehradun";
+const MAP = "https://share.google/oefbPchd8oPzTWu4S";
 const SITE = location.href.split("#")[0];
 
 const EVENTS = [
-  {cls:"cocktail", name:"कॉकटेल संध्या", en:"Cocktail Evening – Riya & Navneet",
-   when:"मंगलवार, २ मार्च २०२७ · सायं ७ बजे से", where:"फ़ॉरेस्ट नेस्ट फ़ार्म स्टे, देहरादून",
-   map:VENUE_MAP, start:"20270302T190000", end:"20270302T233000",
-   icon:'<svg viewBox="0 0 52 52"><path d="M12 10h28L28 26v14h8v3H16v-3h8V26z" fill="#fbf3e4"/><circle cx="36" cy="12" r="4" fill="#f2b01e"/></svg>'},
-  {cls:"haldi", name:"हल्दी", en:"Haldi – Riya & Navneet",
-   when:"बुधवार, ३ मार्च २०२७ · प्रातः १० बजे से", where:"फ़ॉरेस्ट नेस्ट फ़ार्म स्टे, देहरादून",
-   map:VENUE_MAP,
-   start:"20270303T100000", end:"20270303T140000",
-   icon:'<svg viewBox="0 0 52 52"><path d="M8 24h36c0 10-8 17-18 17S8 34 8 24z" fill="#7a1418"/><ellipse cx="26" cy="24" rx="18" ry="4" fill="#e8730c"/><path d="M34 22c4-6 8-10 12-12" stroke="#7a1418" stroke-width="3" stroke-linecap="round"/></svg>'},
-  {cls:"vivah", name:"शुभ विवाह", en:"Wedding – Riya & Navneet",
-   when:"बुधवार, ३ मार्च २०२७ · रात्रि ८ बजे से", where:"फ़ॉरेस्ट नेस्ट फ़ार्म स्टे, देहरादून",
-   map:VENUE_MAP, start:"20270303T200000", end:"20270304T020000",
-   icon:'<svg viewBox="0 0 52 52"><path d="M26 6c3 4 3 7 0 9-3-2-3-5 0-9z" fill="#f2b01e"/><path d="M16 22c0-4 4-7 10-7s10 3 10 7z" fill="#f2b01e"/><path d="M14 22h24l-3 20H17z" fill="#fbf3e4"/><path d="M18 30h16" stroke="#7a1418" stroke-width="2"/><rect x="12" y="42" width="28" height="4" rx="2" fill="#f2b01e"/></svg>'}
+  {cls:"cocktail", img:"art/cocktail.jpg", hi:"कॉकटेल संध्या", name:"Cocktail Evening", day:"2", mon:"Mar",
+   when:"Tuesday, 2 March 2027 · 7:00 PM onwards", start:"20270302T190000", end:"20270302T233000"},
+  {cls:"haldi", img:"art/haldi.jpg", hi:"हल्दी", name:"Haldi", day:"3", mon:"Mar",
+   when:"Wednesday, 3 March 2027 · 10:00 AM onwards", start:"20270303T100000", end:"20270303T140000"},
+  {cls:"vivah", img:"art/vivah.jpg", hi:"शुभ विवाह", name:"Wedding", day:"3", mon:"Mar",
+   when:"Wednesday, 3 March 2027 · 8:00 PM onwards", start:"20270303T200000", end:"20270304T020000"}
 ];
 
 function gcal(e){
-  const p = new URLSearchParams({action:"TEMPLATE", text:e.en, dates:`${e.start}/${e.end}`, ctz:"Asia/Kolkata",
-    details:`${e.name} – रिया संग नवनीत\nनिमंत्रण: ${SITE}`, location:"Forest Nest Farm Stay, Dehradun " + e.map});
-  return "https://calendar.google.com/calendar/render?" + p.toString();
+  const p = new URLSearchParams({action:"TEMPLATE", text:`${e.name} – Riya & Navneet`, dates:`${e.start}/${e.end}`,
+    ctz:"Asia/Kolkata", details:`Invitation: ${SITE}\nMap: ${MAP}`, location:VENUE});
+  return "https://calendar.google.com/calendar/render?" + p;
 }
 function ics(e){
-  const fmt = s => s; // local time with TZID
-  const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RiyaNavneet//Invite//HI","BEGIN:VEVENT",
+  const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RiyaNavneet//Invite//EN","BEGIN:VEVENT",
     "UID:"+e.start+"@riya-navneet","DTSTAMP:20261213T000000Z",
-    "DTSTART;TZID=Asia/Kolkata:"+fmt(e.start),"DTEND;TZID=Asia/Kolkata:"+fmt(e.end),
-    "SUMMARY:"+e.en,"LOCATION:Forest Nest Farm Stay\\, Dehradun – "+e.map,"DESCRIPTION:"+SITE,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+    "DTSTART;TZID=Asia/Kolkata:"+e.start,"DTEND;TZID=Asia/Kolkata:"+e.end,
+    "SUMMARY:"+e.name+" – Riya & Navneet","LOCATION:Forest Nest Farm Stay\\, Dehradun",
+    "DESCRIPTION:Map: "+MAP+"\\nInvitation: "+SITE,"END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([body],{type:"text/calendar"}));
   a.download = e.cls + ".ics"; a.click();
 }
 
-const evBox = document.getElementById("events");
+const box = document.getElementById("events");
 EVENTS.forEach((e,i)=>{
-  const el = document.createElement("div");
-  el.className = "ev " + e.cls;
-  el.innerHTML = `<div class="ic">${e.icon}</div><div>
-    <h4 class="yatra">${e.name}</h4><p class="when">${e.when}</p><p class="where">${e.where}</p>
-    <div class="acts">
-      <a class="btn ghost" href="${e.map}" target="_blank" rel="noopener">📍 मानचित्र</a>
-      <a class="btn ghost" href="${gcal(e)}" target="_blank" rel="noopener">📅 Google कैलेंडर</a>
-      <button class="btn ghost" data-i="${i}">🗓 iPhone/अन्य</button>
-    </div></div>`;
-  evBox.appendChild(el);
+  const el = document.createElement("article");
+  el.className = "ev reveal " + e.cls;
+  el.innerHTML = `<div class="pic"><img src="${e.img}" alt="${e.name} illustration" loading="lazy">
+      <div class="badge"><b>${e.day}</b><span>${e.mon}</span></div></div>
+    <div class="body"><div class="hi">${e.hi}</div><h3>${e.name}</h3>
+      <div class="when">${e.when}</div><div class="where">${VENUE}</div>
+      <div class="acts">
+        <a class="btn line" href="${MAP}" target="_blank" rel="noopener">📍 Directions</a>
+        <a class="btn line" href="${gcal(e)}" target="_blank" rel="noopener">📅 Google Calendar</a>
+        <button class="btn line" data-i="${i}">🗓 Apple / Outlook</button>
+      </div></div>`;
+  box.appendChild(el);
 });
-evBox.addEventListener("click", ev => { const b = ev.target.closest("button[data-i]"); if(b) ics(EVENTS[b.dataset.i]); });
+box.addEventListener("click", ev => { const b = ev.target.closest("button[data-i]"); if(b) ics(EVENTS[b.dataset.i]); });
 
-/* WhatsApp */
-const waText = `॥ श्री गणेशाय नमः ॥
+/* WhatsApp share */
+const wa = `॥ श्री गणेशाय नमः ॥
 
-सादर आमंत्रण 🙏
-श्रीमती सुनीता रावत एवं श्री देवेन्द्र सिंह रावत आपको सपरिवार आमंत्रित करते हैं
-आयु. रिया संग चि. नवनीत (सुपुत्र श्रीमती मंजू एवं श्री प्रदीप सजवाण) के शुभ विवाह में।
+You're warmly invited! 🙏
+Mrs. Sunita Rawat & Mr. Devender Singh Rawat invite you to the wedding of their daughter
+*Riya* with *Navneet* (son of Mrs. Manju & Mr. Pradeep Sajwan).
 
-🍸 कॉकटेल – मंगलवार, 2 मार्च, सायं 7 बजे से
-💛 हल्दी – बुधवार, 3 मार्च, प्रातः 10 बजे से
-🪔 शुभ विवाह – बुधवार, 3 मार्च, रात्रि 8 बजे से
+🍸 Cocktail – Tue, 2 March, 7:00 PM onwards
+💛 Haldi – Wed, 3 March, 10:00 AM onwards
+🪔 Wedding – Wed, 3 March, 8:00 PM onwards
 
-📍 फ़ॉरेस्ट नेस्ट फ़ार्म स्टे, देहरादून
-📞 संपर्क: श्री देवेन्द्र सिंह रावत – 95820 58600
-निमंत्रण देखें: ${SITE}`;
-document.getElementById("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(waText);
+📍 Forest Nest Farm Stay, Dehradun
+📞 Devender Singh Rawat – 95820 58600
 
-/* Countdown */
+सादर आमंत्रण – ${SITE}`;
+document.getElementById("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(wa);
+
+/* Countdown to wedding */
 const target = new Date("2027-03-03T20:00:00+05:30").getTime();
+const pad = n => String(n).padStart(2,"0");
 function tick(){
   const diff = target - Date.now();
-  if(diff <= 0){ document.getElementById("cd").innerHTML = '<p class="cd-done yatra">शुभ विवाह सम्पन्न · आशीर्वाद दें 🙏</p>'; return; }
-  const d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
-  document.getElementById("d").textContent = dv(d);
-  document.getElementById("h").textContent = dv(String(h).padStart(2,"0"));
-  document.getElementById("m").textContent = dv(String(m).padStart(2,"0"));
-  document.getElementById("s").textContent = dv(String(s).padStart(2,"0"));
+  if(diff <= 0){ document.getElementById("cd").innerHTML = '<p style="font-size:26px">Just married! · <span class="hi">शुभ विवाह सम्पन्न</span> 🙏</p>'; return; }
+  document.getElementById("d").textContent = Math.floor(diff/864e5);
+  document.getElementById("h").textContent = pad(Math.floor(diff/36e5)%24);
+  document.getElementById("m").textContent = pad(Math.floor(diff/6e4)%60);
+  document.getElementById("s").textContent = pad(Math.floor(diff/1e3)%60);
 }
 tick(); setInterval(tick, 1000);
 
 /* Petals */
 const petals = document.getElementById("petals");
-const COLORS = ["#e8730c","#f2b01e","#c4231d","#f59a1b"];
+const COLORS = ["#e8730c","#f2b01e","#c4231d","#f59a1b","#ffcf4a"];
 function petal(){
   const p = document.createElement("span");
   p.className = "petal";
@@ -417,19 +409,21 @@ function petal(){
   petals.appendChild(p);
   setTimeout(()=>p.remove(), 11000);
 }
-function burst(n){ for(let i=0;i<n;i++) setTimeout(petal, i*60); }
 
-/* Open */
-if(location.hash === "#open"){ document.getElementById("splash").remove(); document.querySelector(".hero").style.minHeight="860px"; document.body.classList.remove("locked"); document.querySelectorAll(".reveal").forEach(e=>e.classList.add("in")); }
-document.getElementById("openBtn")?.addEventListener("click", ()=>{
-  document.getElementById("splash").classList.add("open");
+/* Open doors */
+const splash = document.getElementById("splash");
+function openInvite(instant){
+  splash.classList.add("open");
   document.body.classList.remove("locked");
-  burst(60);
-  setInterval(()=>{ if(!document.hidden) petal(); }, 900);
-});
+  if(instant){ splash.remove(); return; }
+  setTimeout(()=>{ for(let i=0;i<70;i++) setTimeout(petal, i*50); }, 500);
+  setInterval(()=>{ if(!document.hidden) petal(); }, 1100);
+}
+document.getElementById("openBtn").addEventListener("click", ()=>openInvite(false));
+if(location.hash === "#open"){ openInvite(true); document.querySelector(".hero").style.height="860px"; document.querySelectorAll(".reveal").forEach(e=>e.classList.add("in")); }
 
 /* Reveal on scroll */
-const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.15});
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.12});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
