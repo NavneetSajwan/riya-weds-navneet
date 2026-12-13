@@ -113,6 +113,26 @@ section{padding:56px 20px;max-width:760px;margin:0 auto}
 .pichhoda .role{color:var(--geru)}
 .pichhoda > *{position:relative}
 
+/* photos */
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:560px){.photos{grid-template-columns:1fr;max-width:360px;margin:0 auto}}
+.frame{position:relative;padding:12px;background:var(--geru);border-radius:200px 200px 14px 14px;
+  box-shadow:0 10px 26px rgba(122,20,24,.22)}
+.frame::before{content:"";position:absolute;inset:5px;border:1.5px dashed rgba(251,243,228,.7);border-radius:194px 194px 10px 10px;pointer-events:none}
+.frame::after{content:"";position:absolute;left:50%;top:-10px;width:22px;height:22px;margin-left:-11px;background:var(--haldi);
+  transform:rotate(45deg);border:3px solid var(--geru)}
+.frame img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:188px 188px 8px 8px;border:3px solid var(--haldi)}
+.frame.p2{background:var(--haldi)}
+.frame.p2::before{border-color:rgba(122,20,24,.55)}
+.frame.p2 img{border-color:var(--geru)}
+.frame.p2::after{background:var(--geru);border-color:var(--haldi)}
+
+/* rsvp */
+.rsvp{text-align:center;background:#fff6dc;border:2px dashed var(--haldi);border-radius:14px;padding:26px 18px}
+.rsvp .nm{font-size:22px;color:var(--geru)}
+.rsvp .ph{font-size:24px;letter-spacing:1px;margin:2px 0 14px}
+.rsvp .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
 /* countdown */
 .cd-wrap{background:var(--pine);color:var(--rice);border-radius:16px;padding:30px 16px;text-align:center;
   background-image:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.25)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Cpath d='M10 40l8-14h-4l6-10h-3l5-9 5 9h-3l6 10h-4l8 14z' fill='%23264a37'/%3E%3C/svg%3E")}
@@ -187,7 +207,7 @@ footer p{opacity:.92}
   <p class="title yatra">शुभ विवाह</p>
   <h1 class="names yatra">रिया<span class="and">संग</span>नवनीत</h1>
   <p class="date">बुधवार · ३ मार्च २०२७</p>
-  <p class="place">देहरादून, उत्तराखण्ड</p>
+  <p class="place">फ़ॉरेस्ट नेस्ट फ़ार्म स्टे · देहरादून</p>
 
   <svg class="mtn" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path d="M0 210 L120 120 L190 170 L300 60 L380 140 L470 90 L560 160 L660 40 L760 150 L850 100 L950 170 L1060 80 L1200 180 V360 H0Z" fill="#c98a6a" opacity=".55"/>
@@ -239,6 +259,16 @@ footer p{opacity:.92}
   </div>
 </section>
 
+<!-- ================= Photos ================= -->
+<section class="reveal">
+  <h2 class="sec-title yatra">हमारी जोड़ी</h2>
+  <svg class="flourish" viewBox="0 0 150 20" aria-hidden="true"><g fill="#7a1418"><circle cx="75" cy="10" r="5"/><circle cx="60" cy="10" r="2.5"/><circle cx="90" cy="10" r="2.5"/><circle cx="48" cy="10" r="1.6"/><circle cx="102" cy="10" r="1.6"/></g><path d="M5 10h35M110 10h35" stroke="#7a1418" stroke-width="1.5"/></svg>
+  <div class="photos">
+    <div class="frame"><img src="photos/couple1.jpg" alt="रिया और नवनीत" loading="lazy" style="object-position:50% 70%"></div>
+    <div class="frame p2"><img src="photos/couple2.jpg" alt="रिया और नवनीत" loading="lazy" style="object-position:55% 65%"></div>
+  </div>
+</section>
+
 <!-- ================= Countdown ================= -->
 <section class="reveal">
   <div class="cd-wrap">
@@ -255,8 +285,21 @@ footer p{opacity:.92}
 <!-- ================= Events ================= -->
 <section class="reveal">
   <h2 class="sec-title yatra">मांगलिक कार्यक्रम</h2>
-  <p class="sec-sub">देहरादून, उत्तराखण्ड</p>
+  <p class="sec-sub">फ़ॉरेस्ट नेस्ट फ़ार्म स्टे, देहरादून</p>
   <div class="events" id="events"></div>
+</section>
+
+<!-- ================= RSVP ================= -->
+<section class="reveal">
+  <h2 class="sec-title yatra">संपर्क सूत्र</h2>
+  <div class="rsvp">
+    <p class="nm yatra">श्री देवेन्द्र सिंह रावत</p>
+    <p class="ph">९५८२० ५८६००</p>
+    <div class="acts">
+      <a class="btn" href="tel:+919582058600">📞 कॉल करें</a>
+      <a class="btn wa" href="https://wa.me/919582058600?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%F0%9F%99%8F" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
 </section>
 
 <!-- ================= Share ================= -->
@@ -286,23 +329,23 @@ const SITE = location.href.split("#")[0];
 
 const EVENTS = [
   {cls:"cocktail", name:"कॉकटेल संध्या", en:"Cocktail Evening – Riya & Navneet",
-   when:"मंगलवार, २ मार्च २०२७ · सायं ७ बजे से", where:"विवाह स्थल, देहरादून",
+   when:"मंगलवार, २ मार्च २०२७ · सायं ७ बजे से", where:"फ़ॉरेस्ट नेस्ट फ़ार्म स्टे, देहरादून",
    map:VENUE_MAP, start:"20270302T190000", end:"20270302T233000",
    icon:'<svg viewBox="0 0 52 52"><path d="M12 10h28L28 26v14h8v3H16v-3h8V26z" fill="#fbf3e4"/><circle cx="36" cy="12" r="4" fill="#f2b01e"/></svg>'},
   {cls:"haldi", name:"हल्दी", en:"Haldi – Riya & Navneet",
    when:"बुधवार, ३ मार्च २०२७ · प्रातः १० बजे से", where:"फ़ॉरेस्ट नेस्ट फ़ार्म स्टे, देहरादून",
-   map:"https://www.google.com/maps/search/?api=1&query=Forest+Nest+Farm+Stay+Dehradun",
+   map:VENUE_MAP,
    start:"20270303T100000", end:"20270303T140000",
    icon:'<svg viewBox="0 0 52 52"><path d="M8 24h36c0 10-8 17-18 17S8 34 8 24z" fill="#7a1418"/><ellipse cx="26" cy="24" rx="18" ry="4" fill="#e8730c"/><path d="M34 22c4-6 8-10 12-12" stroke="#7a1418" stroke-width="3" stroke-linecap="round"/></svg>'},
   {cls:"vivah", name:"शुभ विवाह", en:"Wedding – Riya & Navneet",
-   when:"बुधवार, ३ मार्च २०२७ · रात्रि ८ बजे से", where:"विवाह स्थल, देहरादून",
+   when:"बुधवार, ३ मार्च २०२७ · रात्रि ८ बजे से", where:"फ़ॉरेस्ट नेस्ट फ़ार्म स्टे, देहरादून",
    map:VENUE_MAP, start:"20270303T200000", end:"20270304T020000",
    icon:'<svg viewBox="0 0 52 52"><path d="M26 6c3 4 3 7 0 9-3-2-3-5 0-9z" fill="#f2b01e"/><path d="M16 22c0-4 4-7 10-7s10 3 10 7z" fill="#f2b01e"/><path d="M14 22h24l-3 20H17z" fill="#fbf3e4"/><path d="M18 30h16" stroke="#7a1418" stroke-width="2"/><rect x="12" y="42" width="28" height="4" rx="2" fill="#f2b01e"/></svg>'}
 ];
 
 function gcal(e){
   const p = new URLSearchParams({action:"TEMPLATE", text:e.en, dates:`${e.start}/${e.end}`, ctz:"Asia/Kolkata",
-    details:`${e.name} – रिया संग नवनीत\nनिमंत्रण: ${SITE}`, location:e.where.replace("विवाह स्थल, ","") + " " + e.map});
+    details:`${e.name} – रिया संग नवनीत\nनिमंत्रण: ${SITE}`, location:"Forest Nest Farm Stay, Dehradun " + e.map});
   return "https://calendar.google.com/calendar/render?" + p.toString();
 }
 function ics(e){
@@ -310,7 +353,7 @@ function ics(e){
   const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RiyaNavneet//Invite//HI","BEGIN:VEVENT",
     "UID:"+e.start+"@riya-navneet","DTSTAMP:20261213T000000Z",
     "DTSTART;TZID=Asia/Kolkata:"+fmt(e.start),"DTEND;TZID=Asia/Kolkata:"+fmt(e.end),
-    "SUMMARY:"+e.en,"LOCATION:Dehradun – "+e.map,"DESCRIPTION:"+SITE,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+    "SUMMARY:"+e.en,"LOCATION:Forest Nest Farm Stay\\, Dehradun – "+e.map,"DESCRIPTION:"+SITE,"END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([body],{type:"text/calendar"}));
   a.download = e.cls + ".ics"; a.click();
@@ -339,10 +382,11 @@ const waText = `॥ श्री गणेशाय नमः ॥
 आयु. रिया संग चि. नवनीत (सुपुत्र श्रीमती मंजू एवं श्री प्रदीप सजवाण) के शुभ विवाह में।
 
 🍸 कॉकटेल – मंगलवार, 2 मार्च, सायं 7 बजे से
-💛 हल्दी – बुधवार, 3 मार्च, प्रातः 10 बजे से (फ़ॉरेस्ट नेस्ट फ़ार्म स्टे)
+💛 हल्दी – बुधवार, 3 मार्च, प्रातः 10 बजे से
 🪔 शुभ विवाह – बुधवार, 3 मार्च, रात्रि 8 बजे से
 
-📍 देहरादून
+📍 फ़ॉरेस्ट नेस्ट फ़ार्म स्टे, देहरादून
+📞 संपर्क: श्री देवेन्द्र सिंह रावत – 95820 58600
 निमंत्रण देखें: ${SITE}`;
 document.getElementById("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(waText);
 
