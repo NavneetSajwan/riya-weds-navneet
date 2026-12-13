@@ -7,9 +7,14 @@
 <meta name="description" content="You are invited to the wedding of Riya Rawat & Navneet Sajwan · 2–3 March 2027 · Forest Nest Farm Stay, Dehradun">
 <meta property="og:title" content="Riya & Navneet · शुभ विवाह">
 <meta property="og:description" content="Cocktail 2 March · Haldi & Wedding 3 March 2027 · Forest Nest Farm Stay, Dehradun">
-<meta property="og:image" content="art/hero.jpg">
+<meta property="og:image" content="https://navneetsajwan.github.io/riya-weds-navneet/art/og.jpg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="523">
+<meta property="og:url" content="https://navneetsajwan.github.io/riya-weds-navneet/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5e0f12">
-<link rel="preload" as="image" href="art/doors.jpg">
+<link rel="preload" as="image" href="art/doors.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Tiro+Devanagari+Hindi&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -34,10 +39,10 @@ img{max-width:100%;display:block}
 .aipan{height:44px;background-color:var(--geru);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23fbf3e4' stroke-width='1.5'%3E%3Cpath d='M0 5h44M0 39h44'/%3E%3Cpath d='M22 10l10 12-10 12-10-12z'/%3E%3Ccircle cx='22' cy='22' r='3'/%3E%3C/g%3E%3Cg fill='%23fbf3e4'%3E%3Ccircle cx='2' cy='22' r='1.6'/%3E%3Ccircle cx='42' cy='22' r='1.6'/%3E%3Ccircle cx='7' cy='14' r='1.1'/%3E%3Ccircle cx='7' cy='30' r='1.1'/%3E%3Ccircle cx='37' cy='14' r='1.1'/%3E%3Ccircle cx='37' cy='30' r='1.1'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-x;background-position:center}
 
 /* ============ Splash: carved Garhwali doors ============ */
-#splash{position:fixed;inset:0;z-index:60;perspective:1600px;background:#2a0a0b;transition:visibility 0s 2.2s}
+#splash{position:fixed;inset:0;z-index:60;perspective:1600px;background:transparent;transition:visibility 0s 2.2s}
 #splash.open{visibility:hidden;pointer-events:none}
 .door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 1.9s cubic-bezier(.65,0,.25,1),filter 1.9s}
-.door::before{content:"";position:absolute;top:0;bottom:0;width:100vw;background:url(art/doors.jpg) center/cover no-repeat}
+.door::before{content:"";position:absolute;top:0;bottom:0;width:100vw;background:url(art/doors.webp) center/cover no-repeat}
 .door.l{left:0;transform-origin:left center}.door.l::before{left:0}
 .door.r{right:0;transform-origin:right center}.door.r::before{right:0}
 .door.l{box-shadow:inset -8px 0 18px rgba(0,0,0,.35)}.door.r{box-shadow:inset 8px 0 18px rgba(0,0,0,.35)}
@@ -63,7 +68,7 @@ img{max-width:100%;display:block}
 
 /* ============ Hero ============ */
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;text-align:center;color:var(--geru-dk)}
-.hero .bg{position:absolute;inset:0;background:url(art/hero.jpg) center bottom/cover no-repeat;animation:kb 26s ease-in-out infinite alternate}
+.hero .bg{position:absolute;inset:0;background:url(art/hero.webp) center bottom/cover no-repeat;animation:kb 26s ease-in-out infinite alternate}
 @keyframes kb{to{transform:scale(1.08) translateY(-1%)}}
 .hero .txt{position:relative;z-index:2;padding:clamp(40px,7vh,80px) 20px 0}
 .hero .ganesh{font-size:17px}
@@ -72,6 +77,16 @@ img{max-width:100%;display:block}
 .hero .hin{font-size:22px;margin-top:2px}
 .hero .date{display:inline-block;margin-top:14px;font-size:22px;font-weight:700;letter-spacing:4px;padding:4px 18px;border-top:1.5px solid var(--geru);border-bottom:1.5px solid var(--geru)}
 .hero .place{margin-top:6px;font-size:18px;font-style:italic}
+@media (min-width:820px) and (min-aspect-ratio:1/1){
+  .hero{display:grid;grid-template-columns:1fr auto;grid-template-rows:100%;align-items:center;background:var(--paper)}
+  .hero::before{content:"";position:absolute;inset:-40px;background:url(art/hero.webp) center/cover;filter:blur(28px) saturate(1.1);opacity:.55}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,236,214,.92) 0%,rgba(247,236,214,.75) 60%,rgba(247,236,214,.2) 100%)}
+  .hero .bg{position:relative;inset:auto;z-index:2;grid-column:2;grid-row:1;height:100%;align-self:stretch;aspect-ratio:752/1344;animation:none;
+    border-left:10px solid var(--geru);box-shadow:-20px 0 40px rgba(94,15,18,.25)}
+  .hero .txt{grid-column:1;grid-row:1;padding:0 40px}
+  .hero h1{font-size:clamp(80px,8vw,128px)}
+  .cue{color:var(--geru);text-shadow:none;left:calc((100% - 100svh * 752 / 1344) / 2)}
+}
 .cue{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2;color:var(--rice);font-size:14px;letter-spacing:3px;text-shadow:0 1px 6px #000;animation:bob 2s infinite}
 @keyframes bob{50%{transform:translate(-50%,6px)}}
 
@@ -121,14 +136,14 @@ section{padding:64px 20px;position:relative}
 
 /* baraat panorama */
 .baraat{padding:0;background:#1e0808;overflow:hidden}
-.baraat .strip{height:min(64vw,440px);background:url(art/barat.jpg) 0 center/auto 100% repeat-x;animation:pan 80s linear infinite}
-@keyframes pan{to{background-position:calc(-1 * min(64vw,440px) * 2.333) center}}
-.baraat .cap{position:absolute;left:0;right:0;bottom:0;padding:50px 16px 14px;text-align:center;color:var(--rice);background:linear-gradient(transparent,rgba(30,8,8,.85))}
+.baraat .strip{height:clamp(300px,64vw,440px);background:url(art/barat.webp) 0 center/auto 100% repeat-x;animation:pan 80s linear infinite}
+@keyframes pan{to{background-position:calc(-1 * clamp(300px,64vw,440px) * 2.3333) center}}
+.baraat .cap{padding:14px 16px 18px;text-align:center;color:var(--rice);background:#1e0808;border-top:3px solid var(--haldi)}
 .baraat .cap .hi{color:var(--haldi);font-size:21px}
 .baraat .cap p{font-style:italic;font-size:18px}
 
 /* countdown */
-.count{color:var(--rice);text-align:center;background:linear-gradient(rgba(20,10,30,.6),rgba(20,10,30,.8)),url(art/vivah.jpg) center/cover}
+.count{color:var(--rice);text-align:center;background:linear-gradient(rgba(20,10,30,.6),rgba(20,10,30,.8)),url(art/vivah.webp) center/cover}
 .count .hi{color:var(--haldi);font-size:20px}
 .count h2{font-size:clamp(30px,8vw,40px);font-weight:600;margin-bottom:22px}
 .cd{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
@@ -225,7 +240,7 @@ footer p{opacity:.9}
     <div class="hi">वर-वधू</div>
     <h2>The Couple</h2>
   </div>
-  <div class="couple-art reveal"><img src="art/couple.jpg" alt="Illustrated bride and groom in Garhwali attire walking towards the Himalaya" loading="lazy"></div>
+  <div class="couple-art reveal"><img src="art/couple.webp" alt="Illustrated bride and groom in Garhwali attire walking towards the Himalaya" loading="lazy"></div>
   <div class="duo reveal">
     <div class="who bride">
       <div class="role">The Bride · <span class="hi">वधू</span></div>
@@ -247,8 +262,8 @@ footer p{opacity:.9}
     <h2>Two Hearts, One Journey</h2>
   </div>
   <div class="photos reveal">
-    <div class="frame"><img src="photos/couple1.jpg" alt="Riya and Navneet" loading="lazy" style="object-position:50% 70%"></div>
-    <div class="frame b"><img src="photos/couple2.jpg" alt="Riya and Navneet" loading="lazy" style="object-position:55% 65%"></div>
+    <div class="frame"><img src="photos/couple1.webp" alt="Riya and Navneet" loading="lazy" style="object-position:50% 70%"></div>
+    <div class="frame b"><img src="photos/couple2.webp" alt="Riya and Navneet" loading="lazy" style="object-position:55% 65%"></div>
   </div>
 </section>
 
@@ -324,11 +339,11 @@ const MAP = "https://share.google/oefbPchd8oPzTWu4S";
 const SITE = location.href.split("#")[0];
 
 const EVENTS = [
-  {cls:"cocktail", img:"art/cocktail.jpg", hi:"कॉकटेल संध्या", name:"Cocktail Evening", day:"2", mon:"Mar",
+  {cls:"cocktail", img:"art/cocktail.webp", hi:"कॉकटेल संध्या", name:"Cocktail Evening", day:"2", mon:"Mar",
    when:"Tuesday, 2 March 2027 · 7:00 PM onwards", start:"20270302T190000", end:"20270302T233000"},
-  {cls:"haldi", img:"art/haldi.jpg", hi:"हल्दी", name:"Haldi", day:"3", mon:"Mar",
+  {cls:"haldi", img:"art/haldi.webp", hi:"हल्दी", name:"Haldi", day:"3", mon:"Mar",
    when:"Wednesday, 3 March 2027 · 10:00 AM onwards", start:"20270303T100000", end:"20270303T140000"},
-  {cls:"vivah", img:"art/vivah.jpg", hi:"शुभ विवाह", name:"Wedding", day:"3", mon:"Mar",
+  {cls:"vivah", img:"art/vivah.webp", hi:"शुभ विवाह", name:"Wedding", day:"3", mon:"Mar",
    when:"Wednesday, 3 March 2027 · 8:00 PM onwards", start:"20270303T200000", end:"20270304T020000"}
 ];
 
@@ -412,7 +427,9 @@ function petal(){
 
 /* Open doors */
 const splash = document.getElementById("splash");
+let opened = false;
 function openInvite(instant){
+  if(opened) return; opened = true;
   splash.classList.add("open");
   document.body.classList.remove("locked");
   if(instant){ splash.remove(); return; }
